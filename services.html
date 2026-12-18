@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our services | SAS Clinic</title>
+  <meta name="description" content="Explore SAS Clinic services: laboratory diagnostics, ultrasound, specialist clinics, family care, surgery, pharmacy and more at Bombo Rd. and Lweza.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/service-modal.css">
+</head>
+<body>
+
+    <!-- 1. NAVIGATION: floating frosted bar + separate round menu button -->
+    <header class="top">
+        <nav class="nav frost" aria-label="Main">
+            <a href="index.html" class="brand"><img src="images/sas logo 1.webp" alt="SAS Clinic"></a>
+                <ul class="links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+            </ul>
+        </nav>
+        <button class="menu-btn frost" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+            <span></span><span></span><span></span>
+        </button>
+        <!-- Dark overlay behind the side bar: clicking it closes the menu -->
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar frost" id="menuPanel" aria-label="Menu">
+            <div class="sidebar-head">
+                <img src="images/sas logo 1.webp" alt="SAS Clinic">
+                <button class="close-btn" id="menuClose" aria-label="Close menu">&times;</button>
+            </div>
+            <nav class="sidebar-links" aria-label="More pages">
+                <a href="about.html">About us</a>
+                <a href="careers.html">Careers</a>
+                <a href="health-tips.html">Health tips</a>
+                <a href="appointment.html">Appointment</a>
+            </nav>
+        </aside>
+    </header>
+
+    <main>
+    <!-- 1. PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="crumbs"><a href="index.html">Home</a> / Services</p>
+        <h1>Our services</h1>
+        <p class="lead">Complete care under one roof, at our Bombo Rd. and Lweza branches.</p>
+      </div>
+    </section>
+
+    <!-- 2. THE SERVICES. Each card holds a hidden "svc-detail" block: that is the text shown in the pop-up (PLACEHOLDER TEXT, the doctors will replace it) -->
+    <section class="wrap" id="services">
+      <div class="svc-group">
+        <h2>Diagnostics</h2>
+        <div class="tile-grid">
+          <article class="svc-tile" data-img="images/hospital 3.jpg" data-group="Diagnostics">
+            <div class="tile-photo"><img src="images/hospital 3.jpg" alt="" loading="lazy"></div>
+            <h3>Hi-tech lab diagnostics</h3>
+            <p>Accurate laboratory tests using modern equipment.</p>
+            <button class="read" type="button" aria-label="Read more about Hi-tech lab diagnostics">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Laboratory tests help doctors understand what is happening in the body, confirm a diagnosis and monitor treatment. Our laboratory uses modern equipment so that results are accurate and ready as quickly as possible.</p><h4>What we offer</h4><ul><li>Blood, urine and other routine tests</li><li>Tests requested by your doctor</li><li>Clear results shared with your care team</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 3.jpg" data-group="Diagnostics">
+            <div class="tile-photo"><img src="images/hospital 3.jpg" alt="" loading="lazy"></div>
+            <h3>2D/3D hi-tech ultrasound</h3>
+            <p>Clear 2D and 3D scans for check-ups and pregnancy care.</p>
+            <button class="read" type="button" aria-label="Read more about 2D/3D hi-tech ultrasound">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Ultrasound uses sound waves to create pictures of the inside of the body and does not use radiation. 2D scans show detailed cross-sections, while 3D scans give a fuller view and are often used in pregnancy care.</p><h4>What we offer</h4><ul><li>Pregnancy and baby check-ups</li><li>Abdominal and pelvic scans</li><li>Scans explained to you by trained staff</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 3.jpg" data-group="Diagnostics">
+            <div class="tile-photo"><img src="images/hospital 3.jpg" alt="" loading="lazy"></div>
+            <h3>Premarital lab tests</h3>
+            <p>Screening tests for couples planning to marry.</p>
+            <button class="read" type="button" aria-label="Read more about Premarital lab tests">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Premarital tests help couples learn about their health before marriage, so they can plan with confidence and get advice early where it is needed. Results are handled privately and respectfully.</p><h4>What we offer</h4><ul><li>Screening for common conditions that can affect couples</li><li>Private, respectful counselling</li><li>Guidance from our doctors on any follow-up</li></ul></div>
+          </article>
+        </div>
+      </div>
+      <div class="svc-group">
+        <h2>Specialist clinics</h2>
+        <div class="tile-grid">
+          <article class="svc-tile" data-img="images/hospital 2.jpg" data-group="Specialist clinics">
+            <div class="tile-photo"><img src="images/hospital 2.jpg" alt="" loading="lazy"></div>
+            <h3>Cardiology</h3>
+            <p>Care for the heart and blood pressure.</p>
+            <button class="read" type="button" aria-label="Read more about Cardiology">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Cardiology looks after the heart and blood vessels. Our specialist can assess symptoms such as chest discomfort, palpitations or breathlessness, and help manage conditions like high blood pressure.</p><h4>What we offer</h4><ul><li>Assessment of heart-related symptoms</li><li>Blood pressure checks and management</li><li>Advice on keeping your heart healthy</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 2.jpg" data-group="Specialist clinics">
+            <div class="tile-photo"><img src="images/hospital 2.jpg" alt="" loading="lazy"></div>
+            <h3>Orthopedics</h3>
+            <p>Treatment for bones, joints and injuries.</p>
+            <button class="read" type="button" aria-label="Read more about Orthopedics">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Orthopedics cares for bones, joints, muscles and ligaments. It helps people recover from injuries and manage pain or stiffness that gets in the way of daily life.</p><h4>What we offer</h4><ul><li>Fractures, sprains and sports injuries</li><li>Joint, back and neck pain</li><li>Guidance on recovery and rehabilitation</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 2.jpg" data-group="Specialist clinics">
+            <div class="tile-photo"><img src="images/hospital 2.jpg" alt="" loading="lazy"></div>
+            <h3>ENT Specialist</h3>
+            <p>Ear, nose and throat care.</p>
+            <button class="read" type="button" aria-label="Read more about ENT Specialist">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>ENT specialists treat conditions of the ear, nose and throat, from ear infections and blocked sinuses to hearing and voice concerns.</p><h4>What we offer</h4><ul><li>Ear, sinus and throat infections</li><li>Hearing and balance concerns</li><li>Care for both children and adults</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 6.webp" data-group="Specialist clinics">
+            <div class="tile-photo"><img src="images/hospital 6.webp" alt="" loading="lazy"></div>
+            <h3>OBGYN Specialist</h3>
+            <p>Women’s health, pregnancy and childbirth care.</p>
+            <button class="read" type="button" aria-label="Read more about OBGYN Specialist">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Our OBGYN specialist supports women’s health at every stage of life, from regular check-ups to pregnancy and childbirth.</p><h4>What we offer</h4><ul><li>Antenatal and postnatal care</li><li>Family planning advice</li><li>Check-ups and women’s health concerns</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 2.jpg" data-group="Specialist clinics">
+            <div class="tile-photo"><img src="images/hospital 2.jpg" alt="" loading="lazy"></div>
+            <h3>Urologist Specialist</h3>
+            <p>Care for the urinary tract and related conditions.</p>
+            <button class="read" type="button" aria-label="Read more about Urologist Specialist">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Urology covers the kidneys, bladder and urinary tract, as well as men’s reproductive health. Many urinary problems are common and treatable, and seeking advice early helps.</p><h4>What we offer</h4><ul><li>Urinary infections and discomfort</li><li>Kidney and bladder stones</li><li>Men’s health concerns</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 6.webp" data-group="Specialist clinics">
+            <div class="tile-photo"><img src="images/hospital 6.webp" alt="" loading="lazy"></div>
+            <h3>HIV Specialist</h3>
+            <p>Confidential testing, treatment and support.</p>
+            <button class="read" type="button" aria-label="Read more about HIV Specialist">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Our HIV specialist offers confidential testing, treatment and ongoing support in a respectful, judgement-free setting. With the right care, people living with HIV can stay healthy.</p><h4>What we offer</h4><ul><li>Confidential testing and counselling</li><li>Treatment and regular monitoring</li><li>Support for you and your family</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 3.jpg" data-group="Specialist clinics">
+            <div class="tile-photo"><img src="images/hospital 3.jpg" alt="" loading="lazy"></div>
+            <h3>Dialysis and Nephrology</h3>
+            <p>Kidney care and dialysis treatment.</p>
+            <button class="read" type="button" aria-label="Read more about Dialysis and Nephrology">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Nephrology is the care of the kidneys. When the kidneys can no longer clean the blood well enough, dialysis does this work for the body.</p><h4>What we offer</h4><ul><li>Assessment of kidney health</li><li>Dialysis sessions with trained staff</li><li>Advice on diet and long-term kidney care</li></ul></div>
+          </article>
+        </div>
+      </div>
+      <div class="svc-group">
+        <h2>Family and child care</h2>
+        <div class="tile-grid">
+          <article class="svc-tile" data-img="images/hospital 6.webp" data-group="Family and child care">
+            <div class="tile-photo"><img src="images/hospital 6.webp" alt="" loading="lazy"></div>
+            <h3>Family Physician</h3>
+            <p>Everyday health care for the whole family.</p>
+            <button class="read" type="button" aria-label="Read more about Family Physician">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Your family physician is the first point of contact for everyday health needs, for every age. They get to know you and your family, and guide you to a specialist when needed.</p><h4>What we offer</h4><ul><li>Check-ups and common illnesses</li><li>Ongoing care for long-term conditions</li><li>Referral to specialists when needed</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 6.webp" data-group="Family and child care">
+            <div class="tile-photo"><img src="images/hospital 6.webp" alt="" loading="lazy"></div>
+            <h3>Pediatrics</h3>
+            <p>Caring health services for babies and children.</p>
+            <button class="read" type="button" aria-label="Read more about Pediatrics">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Pediatrics focuses on the health of babies, children and teenagers, from routine check-ups to illnesses and growth concerns.</p><h4>What we offer</h4><ul><li>Child health check-ups</li><li>Immunisation and growth monitoring</li><li>Advice for parents and caregivers</li></ul></div>
+          </article>
+        </div>
+      </div>
+      <div class="svc-group">
+        <h2>Hospital services</h2>
+        <div class="tile-grid">
+          <article class="svc-tile" data-img="images/hospital 3.jpg" data-group="Hospital services">
+            <div class="tile-photo"><img src="images/hospital 3.jpg" alt="" loading="lazy"></div>
+            <h3>General Surgeon</h3>
+            <p>Planned and urgent surgical procedures.</p>
+            <button class="read" type="button" aria-label="Read more about General Surgeon">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Our general surgeon treats conditions that need an operation, whether planned in advance or needed urgently. You will be told what to expect before and after your procedure.</p><h4>What we offer</h4><ul><li>Assessment and surgical advice</li><li>Planned and urgent procedures</li><li>Follow-up care after surgery</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 4.jpeg" data-group="Hospital services">
+            <div class="tile-photo"><img src="images/hospital 4.jpeg" alt="" loading="lazy"></div>
+            <h3>In & Outpatient services</h3>
+            <p>Stay with us on the ward, or see a doctor and go home the same day.</p>
+            <button class="read" type="button" aria-label="Read more about Inpatient/Outpatient services">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Outpatient care means you see a doctor and go home the same day. Inpatient care means you stay with us on a ward when you need closer monitoring or treatment.</p><h4>What we offer</h4><ul><li>Same-day consultations and tests</li><li>Ward care with nursing support</li><li>Clear communication with you and your family</li></ul></div>
+          </article>
+          <article class="svc-tile" data-img="images/hospital 5.jpg" data-group="Hospital services">
+            <div class="tile-photo"><img src="images/hospital 5.jpg" alt="" loading="lazy"></div>
+            <h3>Pharmacy</h3>
+            <p>Prescribed medicines available on site.</p>
+            <button class="read" type="button" aria-label="Read more about Pharmacy">Read more <span aria-hidden="true">›</span></button>
+            <div class="svc-detail" hidden><p>Our pharmacy provides medicines prescribed by our doctors, with guidance on how to take them safely.</p><h4>What we offer</h4><ul><li>Prescribed medicines on site</li><li>Advice on how and when to take them</li><li>Questions answered by our pharmacy team</li></ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORKING HOURS AND LOCATION (all values are TEST values) -->
+    <section class="branches">
+      <div class="wrap">
+        <div class="dept-head">
+          <h2>Where to find us</h2>
+          <span class="rule"></span>
+          <p>Working hours and location for each branch.</p>
+        </div>
+        <div class="branch-grid">
+        <article class="branch frost-card">
+          <h3>SAS Clinic Bombo Rd.</h3>
+          <p class="addr">Address line, Bombo Rd., Kampala</p>
+          <dl class="hours">
+            <div><dt>Monday to Friday</dt><dd>8:00 AM to 6:00 PM</dd></div>
+            <div><dt>Saturday</dt><dd>8:00 AM to 2:00 PM</dd></div>
+            <div><dt>Sunday</dt><dd>Closed</dd></div>
+          </dl>
+          <div class="branch-actions">
+            <a class="chip solid" href="https://www.google.com/maps/search/?api=1&amp;query=SAS+Clinic+Bombo+Road" target="_blank" rel="noopener noreferrer">Get directions</a>
+            <a class="chip" href="tel:+256000000000">Call</a>
+            <a class="chip" href="https://wa.me/256000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </article>
+        <article class="branch frost-card">
+          <h3>SAS Clinic Lweza</h3>
+          <p class="addr">Address line, Lweza, Kampala</p>
+          <dl class="hours">
+            <div><dt>Monday to Friday</dt><dd>8:00 AM to 6:00 PM</dd></div>
+            <div><dt>Saturday</dt><dd>8:00 AM to 2:00 PM</dd></div>
+            <div><dt>Sunday</dt><dd>Closed</dd></div>
+          </dl>
+          <div class="branch-actions">
+            <a class="chip solid" href="https://www.google.com/maps/search/?api=1&amp;query=SAS+Clinic+Lweza" target="_blank" rel="noopener noreferrer">Get directions</a>
+            <a class="chip" href="tel:+256000000000">Call</a>
+            <a class="chip" href="https://wa.me/256000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLOSING CALL TO ACTION -->
+    <section class="wrap">
+      <div class="cta-band">
+        <div><h2>Ready to book?</h2><p>Choose a department and a date. We will confirm your appointment by email.</p></div>
+        <a href="appointment.html" class="cta-btn">Book an appointment</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. THE POP-UP (one shared window, filled by js/services.js when a card is tapped) -->
+  <dialog class="svc-modal" id="svcModal" aria-labelledby="svcTitle">
+    <button class="modal-close" id="svcClose" type="button" aria-label="Close">&times;</button>
+    <div class="modal-scroll" id="svcScroll">
+      <div class="modal-media"><img id="svcImg" src="" alt=""></div>
+      <div class="modal-body">
+        <p class="modal-group" id="svcGroup"></p>
+        <h2 id="svcTitle"></h2>
+        <div id="svcDetail"></div>
+        <p class="modal-note">This information is general and does not replace advice from a doctor.</p>
+        <a class="modal-book" id="svcBook" href="appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </dialog>
+
+    <!-- 5. FOOTER -->
+    <footer class="foot">
+        <div class="wrap">
+            <img src="images/sas logo 1.webp" alt="SAS Clinic" class="foot-logo">
+            <p>Exceptional people, exceptional care.</p>
+            <p class="small">&copy; <span id="year"></span> SAS Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 6. EMERGENCY BUTTON: replace the number with the real emergency line -->
+    <a href="tel:+256000000000" class="sos" aria-label="Call emergency line">Emergency</a>
+
+    <!-- 7. MOBILE BOTTOM BAR -->
+    <nav class="bottom frost" aria-label="Mobile">
+        <a href="index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="services.html" class="active">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+            <span>Services</span>
+        </a>
+        <a href="departments.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Departments</span>
+        </a>
+        <a href="announcements.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+            <span>News</span>
+        </a>
+        <a href="contacts.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span>Contacts</span>
+        </a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script src="js/services.js"></script>
+</body>
+</html>

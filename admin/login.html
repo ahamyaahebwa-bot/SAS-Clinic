@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login | SAS Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <img src="../images/sas logo 1.webp" alt="SAS Clinic" class="login-logo">
+    <h1>Staff &amp; Admin Portal</h1>
+    <p class="login-sub">This workspace is for authorised SAS Clinic staff only.</p>
+
+    <form class="login-form" id="loginForm">
+      <div class="field">
+        <label for="adminEmail">Email address</label>
+        <input id="adminEmail" type="email" placeholder="admin@sasclinic.com" required>
+      </div>
+      <div class="field">
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn-primary">Sign in</button>
+    </form>
+
+    <a href="../index.html" class="back-home">&larr; Back to website</a>
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="admin.js"></script>
+  
+</body>
+</html>

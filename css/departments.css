@@ -1,0 +1,148 @@
+/* Departments page only. Loaded AFTER style.css and service-modal.css */
+
+/* ---------- Page hero ---------- */
+.page-hero {
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  padding: 130px 7% 48px;
+  color: #fff;
+  background: linear-gradient(rgba(0, 45, 25, .82), rgba(0, 60, 35, .7)), url("../images/hospital 4.jpeg") center / cover;
+}
+.page-hero-inner { width: min(1100px, 100%); margin: 0 auto; animation: heroContentIn .85s ease both; }
+.crumbs { margin-bottom: 10px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.crumbs a:hover { text-decoration: underline; }
+.page-hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; }
+.page-hero .lead { margin-top: 12px; max-width: 540px; font-size: 1.05rem; color: rgba(255, 255, 255, .86); }
+
+/* ---------- Filter chips ---------- */
+.dept-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+.filter-btn {
+  padding: 9px 18px;
+  border: 2px solid #cfe3d7;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green-dark);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.filter-btn:hover { border-color: var(--green); }
+.filter-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* ---------- White department cards (3 cols desktop, 2 cols mobile) ---------- */
+.dept-section { padding-top: 28px; }
+.dept-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.dept-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 22px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 60, 35, .08);
+  cursor: pointer;
+  transition: transform .2s;
+}
+.dept-card:hover { transform: translateY(-4px); }
+.dept-card[hidden] { display: none; }
+.dept-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 16px;
+}
+.dept-tag {
+  align-self: flex-start;
+  margin: 14px 6px 0;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.dept-card h3 { margin: 6px 6px 4px; font-size: 1.15rem; color: var(--green-dark); }
+.dept-card p { margin: 0 6px; font-size: .94rem; color: var(--muted); flex: 1; }
+.dept-card .read {
+  align-self: flex-start;
+  margin: 14px 6px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--green);
+  cursor: pointer;
+}
+.dept-card .read span { display: inline-block; transition: transform .2s; }
+.dept-card:hover .read span { transform: translateX(4px); }
+
+/* ---------- Modal extras for department details ---------- */
+.dept-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #f2f9f5;
+  font-size: .9rem;
+}
+.dept-meta strong { display: block; color: var(--green-dark); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- Closing CTA ---------- */
+.cta-band {
+  margin-top: 64px;
+  padding: 30px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border-radius: 28px;
+  background: var(--green-dark);
+  color: #fff;
+}
+.wrap .cta-band h2 { font-size: 1.6rem; }
+.cta-band p { margin-top: 4px; color: rgba(255, 255, 255, .8); }
+.cta-btn {
+  flex: none;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green-dark);
+  font-weight: 800;
+  transition: background .2s;
+}
+.cta-btn:hover { background: var(--yellow); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 820px) {
+  .page-hero { min-height: 300px; padding-top: 120px; }
+  .dept-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cta-band { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .dept-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .dept-card { padding: 10px 10px 16px; }
+  .dept-card h3 { font-size: 1rem; margin: 4px 4px 2px; }
+  .dept-card p { font-size: .82rem; line-height: 1.35; margin: 0 4px; }
+  .dept-tag { margin: 10px 4px 0; font-size: .64rem; }
+  .dept-card .read { margin: 10px 4px 0; font-size: .85rem; }
+  .dept-meta { grid-template-columns: 1fr; }
+}

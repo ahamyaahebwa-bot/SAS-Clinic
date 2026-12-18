@@ -1,0 +1,152 @@
+/* Appointments page only. Loaded AFTER style.css */
+.page-hero {
+  min-height: 300px;
+  display: flex;
+  align-items: flex-end;
+  padding: 130px 7% 44px;
+  color: #fff;
+  background: linear-gradient(rgba(0, 45, 25, .82), rgba(0, 60, 35, .7)), url("../images/hospital 5.jpg") center / cover;
+}
+.page-hero-inner { width: min(1100px, 100%); margin: 0 auto; animation: heroContentIn .85s ease both; }
+.crumbs { margin-bottom: 10px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.crumbs a:hover { text-decoration: underline; }
+.page-hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 800; }
+.page-hero .lead { margin-top: 10px; max-width: 540px; font-size: 1.02rem; color: rgba(255, 255, 255, .88); }
+
+.appt-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.appt-card,
+.appt-side-card {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 60, 35, .08);
+}
+.appt-card h2,
+.appt-side-card h2 { font-size: 1.3rem; color: var(--green-dark); margin-bottom: 6px; }
+.appt-sub { color: var(--muted); font-size: .92rem; margin-bottom: 22px; }
+
+.appt-form { display: grid; gap: 16px; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.field { display: grid; gap: 6px; }
+.field label { font-size: .86rem; font-weight: 700; color: var(--green-dark); }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cfe3d7;
+  border-radius: 12px;
+  background: #f8fcfa;
+  color: var(--ink);
+  font: inherit;
+  transition: border-color .2s, background .2s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  background: #fff;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+
+.branch-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.branch-pill {
+  position: relative;
+  cursor: pointer;
+}
+.branch-pill input { position: absolute; opacity: 0; pointer-events: none; }
+.branch-pill span {
+  display: block;
+  padding: 12px 14px;
+  border: 1.5px solid #cfe3d7;
+  border-radius: 12px;
+  background: #f8fcfa;
+  text-align: center;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--green-dark);
+  transition: border-color .2s, background .2s, color .2s;
+}
+.branch-pill input:checked + span {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.appt-submit {
+  margin-top: 4px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.appt-submit:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+.appt-notice {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--green-soft);
+  border: 1.5px solid #9fd4b9;
+  color: var(--green-dark);
+}
+.appt-notice h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.appt-notice p { font-size: .92rem; }
+.appt-notice-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.appt-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.appt-side { display: grid; gap: 18px; }
+.info-list { display: grid; gap: 14px; margin-top: 12px; }
+.info-item strong { display: block; color: var(--green-dark); font-size: .92rem; }
+.info-item span { color: var(--muted); font-size: .88rem; }
+
+.sos-box {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: #fff;
+}
+.sos-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.sos-box p { font-size: .88rem; color: rgba(255, 255, 255, .88); }
+.sos-box a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: .86rem;
+}
+
+@media (max-width: 900px) {
+  .appt-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .form-grid-2, .branch-pills { grid-template-columns: 1fr; }
+  .appt-card, .appt-side-card { padding: 20px; }
+}

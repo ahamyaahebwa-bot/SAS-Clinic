@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | SAS Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="dash-drawer-overlay" id="drawerOverlay" hidden></div>
+
+  <div class="dash-shell">
+    <!-- Sidebar with curved right edges (slides out as a drawer on mobile) -->
+    <aside class="dash-side" id="adminSidebar" aria-label="Admin navigation">
+      <div class="dash-brand">
+        <img src="../images/sas logo 1.webp" alt="SAS Clinic">
+        <span>SAS Clinic</span>
+      </div>
+
+      <div class="dash-group">
+        <p class="dash-menu-label">Menu</p>
+        <nav class="dash-nav" aria-label="Primary admin sections">
+          <button class="dash-tab active" type="button" data-tab="appointments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Appointments</span>
+            <span class="badge-count" id="pendingBadge">0</span>
+          </button>
+          <button class="dash-tab" type="button" data-tab="announcements">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+            <span>Announcements</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="dash-foot">
+        <p class="dash-menu-label" style="padding-left:12px;">Other menu</p>
+        <a class="dash-link" href="../index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          <span>Visit site</span>
+        </a>
+        <a class="dash-link" href="login.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="dash-main">
+      <!-- Top Bar -->
+      <div class="topbar">
+        <button class="mobile-menu-btn" id="drawerOpen" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="adminSidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="Search appointments or announcements...">
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          </button>
+          <div class="profile-chip">
+            <span class="avatar">A</span>
+            <span>Admin Staff</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greeting -->
+      <header class="dash-top">
+        <div>
+          <h1 id="pageTitle">Hello, Administrator</h1>
+          <p id="pageSub">Review Appointment requests and publish clinic announcements.</p>
+        </div>
+        <span class="date-chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span id="todayDate"></span>
+        </span>
+      </header>
+
+      <!-- 4 Stat Cards -->
+      <section class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <div><small>Pending Appointment Requests</small><strong id="statPending">0</strong></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><small>Approved</small><strong id="statApproved">0</strong></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></span>
+          <div><small>Announcements</small><strong id="statAnn">0</strong></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 19a4.5 4.5 0 0 1 5.5-4.3"/></svg></span>
+          <div><small>Total Requests</small><strong id="statTotal">0</strong></div>
+        </div>
+      </section>
+
+      <!-- TAB 1: Appointments + Event Calendar -->
+      <section class="overview-grid" id="tab-appointments">
+        <div class="card">
+          <div class="card-head">
+            <h2>Appointment Requests</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Department</th>
+                  <th>Date</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="apptBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="card-head">
+            <h2>Event Calendar</h2>
+          </div>
+          <div class="cal-head">
+            <h3 id="calMonth">December 2026</h3>
+            <div class="cal-nav">
+              <button type="button" id="prevMonth" aria-label="Previous month">&lsaquo;</button>
+              <button type="button" id="nextMonth" aria-label="Next month">&rsaquo;</button>
+            </div>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+          <div class="upcoming-list">
+            <h3>Upcoming Events</h3>
+            <div id="upcomingEvents"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- TAB 2: Announcements -->
+      <section class="panel-grid" id="tab-announcements" hidden>
+        <div class="card">
+          <div class="card-head"><h2>New Announcement</h2></div>
+          <form class="form-stack" id="annForm">
+            <div class="field">
+              <label for="annTitle">Title</label>
+              <input id="annTitle" type="text" placeholder="e.g. Free Health Camp at Lweza" required>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="annDate">Event / notice date</label>
+                <input id="annDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="annCat">Category</label>
+                <select id="annCat">
+                  <option value="Events">Events</option>
+                  <option value="Notices">Notices</option>
+                  <option value="Hours">Opening Hours</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="annText">Announcement details</label>
+              <textarea id="annText" placeholder="Write the full announcement here..." required></textarea>
+            </div>
+            <div class="field">
+              <label for="annPhoto">Picture (optional)</label>
+              <input id="annPhoto" type="file" accept="image/*" multiple>
+            </div>
+            <button type="submit" class="btn-primary">Publish announcement</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Published Announcements</h2></div>
+          <div class="item-list" id="annList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="admin.js"></script>
+  
+</body>
+</html>

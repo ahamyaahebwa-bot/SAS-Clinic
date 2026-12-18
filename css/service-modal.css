@@ -1,0 +1,75 @@
+/* Services page: tappable cards and the pop-up. Loaded after services.css */
+
+/* ---------- Cards: whole card is tappable, with a "Read more" prompt ---------- */
+.svc-tile { display: flex; flex-direction: column; cursor: pointer; }
+.svc-tile p { flex: 1; }
+.read { align-self: flex-start; margin-top: 14px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--green); cursor: pointer; }
+.read span { display: inline-block; transition: transform .2s; }
+.svc-tile:hover .read span, .read:focus-visible span { transform: translateX(4px); }
+
+/* ---------- Pop-up ---------- */
+body.modal-open { overflow: hidden; }
+.svc-modal { width: min(680px, calc(100% - 28px)); max-height: min(88vh, 760px); max-height: min(88dvh, 760px); margin: auto; padding: 0; border: 0; border-radius: 26px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0, 30, 15, .45); }
+.svc-modal[open] { display: flex; flex-direction: column; animation: modalIn .3s ease both; }
+.svc-modal::backdrop { background: rgba(0, 35, 20, .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.modal-scroll { overflow-y: auto; overscroll-behavior: contain; }       /* the part that scrolls */
+.modal-media { position: relative; height: 250px; }
+.modal-media img { width: 100%; height: 100%; object-fit: cover; }
+.modal-media::after { content: ""; position: absolute; inset: 0;        /* the fade: dark green at the top, melting into white at the bottom */
+  background: linear-gradient(to bottom, rgba(0, 45, 25, .55) 0%, rgba(0, 45, 25, .15) 45%, #fff 100%); }
+
+.modal-body { position: relative; z-index: 1; margin-top: -70px; padding: 0 30px 30px; }   /* the negative margin pulls the title up over the fade */
+.modal-group { font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+.modal-body h2 { margin-top: 6px; font-size: clamp(1.6rem, 4vw, 2.1rem); color: var(--green-dark); }
+#svcDetail p { margin-top: 14px; color: var(--muted); }
+#svcDetail h4 { margin-top: 22px; font-size: 1rem; color: var(--green-dark); }
+#svcDetail ul { margin-top: 10px; display: grid; gap: 8px; }
+#svcDetail li { position: relative; padding-left: 26px; }
+#svcDetail li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px var(--green-soft); }
+.modal-note { margin-top: 22px; padding-top: 16px; border-top: 1px solid #e1eee6; font-size: .85rem; color: var(--muted); }
+.modal-book { display: inline-block; margin-top: 18px; padding: 14px 28px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 800; transition: background .2s; }
+.modal-book:hover { background: var(--green-dark); }
+
+.modal-close { position: absolute; top: 14px; right: 14px; z-index: 5; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 50%; background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; transition: background .2s; }
+.modal-close:hover { background: rgba(255, 255, 255, .3); }
+
+@media (max-width: 560px) { .modal-media { height: 210px; } .modal-body { padding: 0 20px 24px; } }
+@media (prefers-reduced-motion: reduce) { .svc-modal[open] { animation: none; } }
+
+/* Pop-up scroll bar: a thin green line, set away from the rounded corners */
+
+/* Chrome, Edge, Safari */
+.modal-scroll { scrollbar-width: auto; scrollbar-color: auto; }   /* undoes the page's scroll bar settings so the rules below can apply */
+.modal-scroll::-webkit-scrollbar { width: 8px; }
+.modal-scroll::-webkit-scrollbar-track { background: transparent; margin: 20px 0; }   /* keeps the line away from the top and bottom corners */
+.modal-scroll::-webkit-scrollbar-thumb { background: var(--green); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }   /* the green line, with a small gap around it */
+.modal-scroll::-webkit-scrollbar-button { display: none; }   /* removes the little arrows */
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .modal-scroll { scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
+}
+
+/* No green ring around the close button */
+.modal-close:focus,
+.modal-close:focus-visible { outline: none; }
+
+/* Pop-up: hide the scroll bar (the content still scrolls with the mouse wheel, touch and keyboard) */
+/* .modal-scroll { scrollbar-width: none; }
+.modal-scroll::-webkit-scrollbar { display: none; } */
+
+/* Remove the green focus ring around the pop-up window itself */
+/* .svc-modal:focus,
+.svc-modal:focus-visible { outline: none; } */
+
+/* Service cards with a picture on top (like the home page cards) */
+.svc-tile { padding: 14px 14px 22px; overflow: hidden; }
+.tile-photo { position: relative; flex: none; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; background: #0d3b26; }
+.tile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform .5s; }
+.tile-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 45, 25, 0) 45%, rgba(0, 45, 25, .45) 100%); }   /* soft green shade at the bottom of the picture */
+.svc-tile:hover .tile-photo img { transform: scale(1.05); }   /* slow zoom on hover, like the home cards */
+.svc-tile h3 { margin: 16px 8px 0; }
+.svc-tile p { margin: 6px 8px 0; }
+.svc-tile .read { margin: 14px 8px 0; }

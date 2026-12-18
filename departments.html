@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our departments | SAS Clinic</title>
+  <meta name="description" content="Meet the clinical and support departments at SAS Clinic across our Bombo Rd. and Lweza branches.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/service-modal.css">
+  <link rel="stylesheet" href="css/departments.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGATION -->
+  <header class="top">
+    <nav class="nav frost" aria-label="Main">
+      <a href="index.html" class="brand"><img src="images/sas logo 1.webp" alt="SAS Clinic"></a>
+      <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="departments.html" class="active">Departments</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn frost" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="overlay" id="overlay"></div>
+    <aside class="sidebar frost" id="menuPanel" aria-label="Menu">
+      <div class="sidebar-head">
+        <img src="images/sas logo 1.webp" alt="SAS Clinic">
+        <button class="close-btn" id="menuClose" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="sidebar-links" aria-label="More pages">
+        <a href="about.html">About us</a>
+        <a href="careers.html">Careers</a>
+        <a href="health-tips.html">Health tips</a>
+        <a href="appointment.html">Appointment</a>
+      </nav>
+    </aside>
+  </header>
+
+  <main>
+    <!-- 2. PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="crumbs"><a href="index.html">Home</a> / Departments</p>
+        <h1>Our departments</h1>
+        <p class="lead">Find the right team for your needs, see what each department handles, and check which branch they operate from.</p>
+      </div>
+    </section>
+
+    <!-- 3. FILTER CHIPS + CARDS -->
+    <section class="wrap dept-section">
+      <div class="dept-filters" role="group" aria-label="Filter departments">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="Clinical">Clinical</button>
+            <button class="filter-btn" type="button" data-filter="Care & Wards">Care &amp; Wards</button>
+            <button class="filter-btn" type="button" data-filter="Diagnostics & Support">Diagnostics &amp; Support</button>
+      </div>
+
+      <div class="dept-grid">
+        <article class="dept-card" data-img="images/hospital 6.webp" data-group="Clinical">
+          <img src="images/hospital 6.webp" alt="" loading="lazy">
+          <span class="dept-tag">Clinical</span>
+          <h3>General Medicine</h3>
+          <p>Everyday illness, check-ups and follow-up care.</p>
+          <button class="read" type="button">Read more <span aria-hidden="true">›</span></button>
+          <div class="dept-detail" hidden>
+            <p>Our General Medicine team is the first point of contact for adults and families dealing with common illnesses, preventive check-ups, and ongoing health management.</p>
+            <div class="dept-meta">
+              <div><strong>Head of Department</strong>Dr. (Add name)</div>
+              <div><strong>Branches</strong>Bombo Rd. &amp; Lweza</div>
+            </div>
+            <h4>Key responsibilities</h4>
+            <ul>
+              <li>Routine consultations and diagnosis</li>
+              <li>Management of long-term conditions</li>
+              <li>Referrals to specialist clinics when needed</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-img="images/hospital 5.jpg" data-group="Care & Wards">
+            <img src="images/hospital 5.jpg" alt="" loading="lazy">
+            <span class="dept-tag">Care &amp; Wards</span>
+            <h3>Nursing &amp; Wards</h3>
+            <p>Round-the-clock nursing care for our patients.</p>
+            <button class="read" type="button">Read more <span aria-hidden="true">›</span></button>
+            <div class="dept-detail" hidden>
+                <p>Our nurses look after admitted patients day and night, coordinating closely with doctors to keep treatment safe, comfortable, and on schedule.</p>
+                <div class="dept-meta">
+                    <div><strong>Head of Nursing</strong>(Add name)</div>
+                    <div><strong>Branches</strong>Bombo Rd. &amp; Lweza</div>
+                </div>
+                <h4>Key responsibilities</h4>
+                <ul>
+                    <li>Inpatient monitoring and bedside care</li>
+                    <li>Medication administration and recovery support</li>
+                    <li>Patient and family guidance during ward stays</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="dept-card" data-img="images/hospital 2.jpg" data-group="Clinical">
+          <img src="images/hospital 2.jpg" alt="" loading="lazy">
+          <span class="dept-tag">Clinical</span>
+          <h3>Outpatient Clinic</h3>
+          <p>See a doctor and go home the same day.</p>
+          <button class="read" type="button">Read more <span aria-hidden="true">›</span></button>
+          <div class="dept-detail" hidden>
+            <p>The Outpatient Clinic handles walk-in and scheduled visits so you can be assessed, tested, and prescribed treatment without an overnight stay.</p>
+            <div class="dept-meta">
+              <div><strong>Lead Clinician</strong>Dr. (Add name)</div>
+              <div><strong>Branches</strong>Bombo Rd. &amp; Lweza</div>
+            </div>
+            <h4>Key responsibilities</h4>
+            <ul>
+              <li>Same-day doctor consultations</li>
+              <li>Follow-up reviews and wound care</li>
+              <li>Fast coordination with lab and pharmacy</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-img="images/hospital 3.jpg" data-group="Diagnostics & Support">
+          <img src="images/hospital 3.jpg" alt="" loading="lazy">
+          <span class="dept-tag">Diagnostics &amp; Support</span>
+          <h3>Laboratory &amp; Imaging</h3>
+          <p>Accurate tests and ultrasound scans to guide care.</p>
+          <button class="read" type="button">Read more <span aria-hidden="true">›</span></button>
+          <div class="dept-detail" hidden>
+            <p>Our diagnostics team runs laboratory tests and 2D/3D ultrasound scans so doctors get clear, timely answers for every patient.</p>
+            <div class="dept-meta">
+              <div><strong>Head of Lab</strong>(Add name)</div>
+              <div><strong>Branches</strong>Bombo Rd. &amp; Lweza</div>
+            </div>
+            <h4>Key responsibilities</h4>
+            <ul>
+              <li>Routine and specialised lab testing</li>
+              <li>2D/3D ultrasound imaging</li>
+              <li>Quality control and rapid result sharing</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-img="images/hospital 6.webp" data-group="Clinical">
+          <img src="images/hospital 6.webp" alt="" loading="lazy">
+          <span class="dept-tag">Clinical</span>
+          <h3>Maternity &amp; Pediatrics</h3>
+          <p>Dedicated support for mothers, babies and children.</p>
+          <button class="read" type="button">Read more <span aria-hidden="true">›</span></button>
+          <div class="dept-detail" hidden>
+            <p>From antenatal visits to newborn care and childhood check-ups, our team walks alongside families at every stage.</p>
+            <div class="dept-meta">
+              <div><strong>Lead Specialist</strong>Dr. (Add name)</div>
+              <div><strong>Branches</strong>Bombo Rd. &amp; Lweza</div>
+            </div>
+            <h4>Key responsibilities</h4>
+            <ul>
+              <li>Antenatal and postnatal clinics</li>
+              <li>Child health check-ups and growth monitoring</li>
+              <li>Immunisation and parent guidance</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dept-card" data-img="images/hospital 5.jpg" data-group="Diagnostics & Support">
+          <img src="images/hospital 5.jpg" alt="" loading="lazy">
+          <span class="dept-tag">Diagnostics &amp; Support</span>
+          <h3>Pharmacy</h3>
+          <p>On-site dispensing and safe medicine guidance.</p>
+          <button class="read" type="button">Read more <span aria-hidden="true">›</span></button>
+          <div class="dept-detail" hidden>
+            <p>Our pharmacy team ensures prescribed medicines are available on site and clearly explains dosage and safe use before you head home.</p>
+            <div class="dept-meta">
+              <div><strong>Head Pharmacist</strong>(Add name)</div>
+              <div><strong>Branches</strong>Bombo Rd. &amp; Lweza</div>
+            </div>
+            <h4>Key responsibilities</h4>
+            <ul>
+              <li>Dispensing prescribed medications</li>
+              <li>Dosage and interaction counselling</li>
+              <li>Stocking essential clinic medicines</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CLOSING CTA -->
+    <section class="wrap">
+      <div class="cta-band">
+        <div><h2>Need to see a team?</h2><p>Choose a department and a date. We will confirm your appointment by email.</p></div>
+        <a href="appointment.html" class="cta-btn">Book an appointment</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. SHARED POP-UP MODAL -->
+  <dialog class="svc-modal" id="deptModal" aria-labelledby="deptTitle">
+    <button class="modal-close" id="deptClose" type="button" aria-label="Close">&times;</button>
+    <div class="modal-scroll" id="deptScroll">
+      <div class="modal-media"><img id="deptImg" src="" alt=""></div>
+      <div class="modal-body">
+        <p class="modal-group" id="deptGroup"></p>
+        <h2 id="deptTitle"></h2>
+        <div id="deptDetail"></div>
+        <p class="modal-note">This information is general and does not replace advice from a doctor.</p>
+        <a class="modal-book" id="deptBook" href="appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 6. FOOTER -->
+  <footer class="foot">
+    <div class="wrap">
+      <img src="images/sas logo 1.webp" alt="SAS Clinic" class="foot-logo">
+      <p>Exceptional people, exceptional care.</p>
+      <p class="small">&copy; <span id="year"></span> SAS Clinic. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 7. EMERGENCY BUTTON -->
+  <a href="tel:+256000000000" class="sos" aria-label="Call emergency line">Emergency</a>
+
+  <!-- 8. MOBILE BOTTOM BAR -->
+  <nav class="bottom frost" aria-label="Mobile">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="services.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>Services</span>
+    </a>
+    <a href="departments.html" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Departments</span>
+    </a>
+    <a href="announcements.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+      <span>News</span>
+    </a>
+    <a href="contacts.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>Contacts</span>
+    </a>
+  </nav>
+
+  <script src="js/main.js"></script>
+  <script src="js/departments.js"></script>
+</body>
+</html>
